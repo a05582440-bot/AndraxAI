@@ -22,7 +22,6 @@ env:
   GRADLE_VERSION: '8.7'
   ANDROID_SDK_VERSION: '34'
   ANDROID_NDK_VERSION: '26.1.10909125'
-  ANDROID_HOME: ${{ runner.temp }}/android-sdk
 
 jobs:
   build:
@@ -51,17 +50,18 @@ jobs:
 
       - name: Setup Android SDK
         run: |
-          mkdir -p ${{ env.ANDROID_HOME }}/cmdline-tools
-          cd ${{ env.ANDROID_HOME }}/cmdline-tools
+          ANDROID_HOME="${{ runner.temp }}/android-sdk"
+          mkdir -p $ANDROID_HOME/cmdline-tools
+          cd $ANDROID_HOME/cmdline-tools
           curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o cmdline-tools.zip
           unzip -q cmdline-tools.zip
           mv cmdline-tools latest
           rm cmdline-tools.zip
-          echo "ANDROID_HOME=${{ env.ANDROID_HOME }}" >> $GITHUB_ENV
-          echo "${{ env.ANDROID_HOME }}/cmdline-tools/latest/bin" >> $GITHUB_PATH
-          echo "${{ env.ANDROID_HOME }}/platform-tools" >> $GITHUB_PATH
-          yes | ${{ env.ANDROID_HOME }}/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1
-          ${{ env.ANDROID_HOME }}/cmdline-tools/latest/bin/sdkmanager "platforms;android-${{ env.ANDROID_SDK_VERSION }}" "build-tools;34.0.0" "platform-tools" "ndk;${{ env.ANDROID_NDK_VERSION }}"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> $GITHUB_PATH
+          echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-${{ env.ANDROID_SDK_VERSION }}" "build-tools;34.0.0" "platform-tools" "ndk;${{ env.ANDROID_NDK_VERSION }}"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
@@ -123,17 +123,18 @@ jobs:
           cache: 'gradle'
       - name: Setup Android SDK
         run: |
-          mkdir -p ${{ env.ANDROID_HOME }}/cmdline-tools
-          cd ${{ env.ANDROID_HOME }}/cmdline-tools
+          ANDROID_HOME="${{ runner.temp }}/android-sdk"
+          mkdir -p $ANDROID_HOME/cmdline-tools
+          cd $ANDROID_HOME/cmdline-tools
           curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o cmdline-tools.zip
           unzip -q cmdline-tools.zip
           mv cmdline-tools latest
           rm cmdline-tools.zip
-          echo "ANDROID_HOME=${{ env.ANDROID_HOME }}" >> $GITHUB_ENV
-          echo "${{ env.ANDROID_HOME }}/cmdline-tools/latest/bin" >> $GITHUB_PATH
-          echo "${{ env.ANDROID_HOME }}/platform-tools" >> $GITHUB_PATH
-          yes | ${{ env.ANDROID_HOME }}/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1
-          ${{ env.ANDROID_HOME }}/cmdline-tools/latest/bin/sdkmanager "platforms;android-${{ env.ANDROID_SDK_VERSION }}" "build-tools;34.0.0" "platform-tools"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> $GITHUB_PATH
+          echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-${{ env.ANDROID_SDK_VERSION }}" "build-tools;34.0.0" "platform-tools"
       - uses: gradle/actions/setup-gradle@v3
       - run: chmod +x ./gradlew
       - name: Run Lint
