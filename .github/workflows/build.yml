@@ -68,6 +68,9 @@ jobs:
         with:
           gradle-version: ${{ env.GRADLE_VERSION }}
 
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
       - name: Debug - Check project structure
         run: |
           ls -la
