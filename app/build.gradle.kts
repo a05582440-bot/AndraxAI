@@ -1,14 +1,22 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.versions)
-    id("org.jetbrains.kotlin.kapt") version "1.9.22"
+    id("org.jetbrains.kotlin.kapt")
 }
 
 android {
     namespace = "com.andrax.ai"
     compileSdk = 34
+
+    signingConfigs {
+        create("release") {
+            storeFile = file(System.getenv("KEYSTORE_PATH") ?: "keystore/release.keystore")
+            storePassword = System.getenv("KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("KEY_ALIAS")
+            keyPassword = System.getenv("KEY_PASSWORD")
+        }
+    }
 
     defaultConfig {
         applicationId = "com.andrax.ai"
@@ -22,8 +30,6 @@ android {
             abiFilters.add("arm64-v8a")
         }
         
-        extractNativeLibs = true
-        
         // Vector drawables
         vectorDrawables {
             useSupportLibrary = true
@@ -33,21 +39,17 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
-            shrinkResources = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
             signingConfig = signingConfigs.getByName("release")
-            
-            // APK naming
-            outputFileName = "AndraxAI-v${versionName}-release.apk"
         }
         debug {
             isDebuggable = true
             isMinifyEnabled = false
             applicationIdSuffix = ".debug"
-            outputFileName = "AndraxAI-v${versionName}-debug.apk"
         }
     }
 
@@ -66,31 +68,12 @@ android {
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.11"
     }
-    packagingOptions {
+    packaging {
         jniLibs {
             useLegacyPackaging = true
         }
         resources {
             excludes += listOf("META-INF/*.kotlin_module")
-        }
-    }
-
-    signingConfigs {
-        create("release") {
-            storeFile = file(System.getenv("KEYSTORE_PATH") ?: "keystore/release.keystore")
-            storePassword = System.getenv("KEYSTORE_PASSWORD")
-            keyAlias = System.getenv("KEY_ALIAS")
-            keyPassword = System.getenv("KEY_PASSWORD")
-        }
-    }
-
-    // Splits for smaller APKs
-    splits {
-        abi {
-            enable = true
-            reset()
-            include "arm64-v8a"
-            universalApk = false
         }
     }
 }
