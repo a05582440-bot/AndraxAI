@@ -1,0 +1,41 @@
+<resources>
+    <string name="app_name">AndraxAI</string>
+    <string name="app_name_short">AndraxAI</string>
+    
+    <!-- AI Assistant -->
+    <string name="ai_welcome">مرحباً! أنا مساعد ANDRAX الذكي.</string>
+    <string name="ai_thinking">جاري التفكير...</string>
+    <string name="ai_error">حدث خطأ، يرجى المحاولة مرة أخرى</string>
+    
+    <!-- Termux -->
+    <string name="termux_not_installed">Termux غير مثبت</string>
+    <string name="termux_installing">جاري تثبيت Termux و ANDRAX...</string>
+    <string name="termux_ready">Termux جاهز مع أدوات ANDRAX</string>
+    <string name="termux_error">خطأ في Termux</string>
+    
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_ai_model">نموذج الذكاء الاصطناعي</string>
+    <string name="settings_ollama_url">عنوان Ollama</string>
+    <string name="settings_auto_start">التشغيل التلقائي</string>
+    <string name="settings_theme">السمة</string>
+    <string name="settings_termux_path">مسار Termux</string>
+    
+    <!-- Models -->
+    <string name="model_phi3">Phi-3 Mini (3.8B)</string>
+    <string name="model_qwen2">Qwen2 1.5B</string>
+    <string name="model_gemma">Gemma 2B</string>
+    <string name="model_llama32">Llama 3.2 1B</string>
+    <string name="model_tinyllama">TinyLlama 1.1B</string>
+    
+    <!-- Quick Actions -->
+    <string name="action_network_scan">فحص الشبكة</string>
+    <string name="action_sql_injection">SQL Injection</string>
+    <string name="action_metasploit">Metasploit</string>
+    <string name="action_vuln_scan">فحص الثغرات</string>
+    <string name="action_wifi_audit">تدقيق WiFi</string>
+    
+    <!-- Permissions -->
+    <string name="permission_storage_desc">مطلوب لحفظ النماذج والسجلات</string>
+    <string name="permission_notification_desc">مطلوب لإشعارات المهام الطويلة</string>
+</resources>

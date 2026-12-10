@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <color android:color="@color/andrax_background" />
+    </item>
+    <item android:gravity="center">
+        <vector
+            android:width="120dp"
+            android:height="120dp"
+            android:viewportWidth="120"
+            android:viewportHeight="120">
+            <path
+                android:fillColor="@color/andrax_primary"
+                android:pathData="M60,10 L110,110 H10 Z"
+                android:strokeWidth="2"
+                android:strokeColor="@color/andrax_primary_light" />
+            <path
+                android:fillColor="@color/andrax_primary_dark"
+                android:pathData="M60,20 L100,100 H20 Z" />
+            <path
+                android:fillColor="@color/andrax_background"
+                android:pathData="M60,35 L90,95 H30 Z" />
+            <circle
+                android:centerX="60"
+                android:centerY="60"
+                android:radius="15"
+                android:fillColor="@color/andrax_primary" />
+        </vector>
+    </item>
+</layer-list>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AndraxAI Brand Colors -->
+    <color name="andrax_primary">#00D4AA</color>
+    <color name="andrax_primary_dark">#00A888</color>
+    <color name="andrax_primary_light">#40E0C0</color>
+    <color name="andrax_secondary">#1A1A2E</color>
+    <color name="andrax_accent">#FF6B6B</color>
+    <color name="andrax_background">#0F0F1A</color>
+    <color name="andrax_surface">#1A1A2E</color>
+    <color name="andrax_surface_variant">#252540</color>
+    <color name="andrax_on_primary">#000000</color>
+    <color name="andrax_on_secondary">#FFFFFF</color>
+    <color name="andrax_on_background">#FFFFFF</color>
+    <color name="andrax_on_surface">#FFFFFF</color>
+    <color name="andrax_on_surface_variant">#B0B0C8</color>
+    <color name="andrax_outline">#3D3D5C</color>
+    <color name="andrax_error">#FF6B6B</color>
+    <color name="andrax_success">#00D4AA</color>
+    <color name="andrax_warning">#FFD93D</color>
+    <color name="andrax_info">#6BCBFF</color>
+</resources>

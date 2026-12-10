@@ -1,0 +1,309 @@
+package com.andrax.ai
+
+import android.os.Bundle
+import android.view.WindowInsets
+import android.view.WindowInsetsController
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.viewModels
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.spacer
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowUpRight
+import androidx.compose.material.icons.filled.BugReport
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Send
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Terminal
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.andrax.ai.ai.AIInferenceService
+import com.andrax.ai.ai.ChatMessage
+import com.andrax.ai.ai.ModelManager
+import com.andrax.ai.termux.TermuxExecutorService
+import com.andrax.ai.ui.theme.AndraxAI
+import kotlinx.coroutines.launch
+import java.util.UUID
+
+@OptIn(ExperimentalMaterial3Api::class)
+class MainActivity : ComponentActivity() {
+
+    private val viewModel: MainViewModel by viewModel()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            AndraxAI {
+                MainScreen(viewModel = viewModel)
+            }
+        }
+    }
+
+    private fun enableEdgeToEdge() {
+        window.setStatusBarColor(Color.Transparent.toArgb())
+        window.setNavigationBarColor(Color.Transparent.toArgb())
+        window.insetsController?.systemBarsBehavior = 
+            WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+    }
+}
+
+@Composable
+fun MainScreen(viewModel: MainViewModel) {
+    val messages by viewModel.messages.collectAsStateWithLifecycle()
+    val inputText by remember { mutableStateOf("") }
+    val scrollState = rememberScrollState()
+    val isProcessing by viewModel.isProcessing.collectAsStateWithLifecycle()
+    val currentModel by viewModel.currentModel.collectAsStateWithLifecycle()
+    val termuxStatus by viewModel.termuxStatus.collectAsStateWithLifecycle()
+
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        // Top App Bar
+        TopAppBar(
+            title = { Text("AndraxAI", fontWeight = FontWeight.Bold) },
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer
+            ),
+            actions = {
+                IconButton(onClick = { viewModel.showSettings() }) {
+                    Icon(Icons.Default.Settings, contentDescription = "Settings")
+                }
+                IconButton(onClick = { viewModel.showTermuxTerminal() }) {
+                    Icon(Icons.Default.Terminal, contentDescription = "Termux")
+                }
+                IconButton(onClick = { viewModel.showModelSelector() }) {
+                    Text(currentModel, style = MaterialTheme.typography.labelMedium)
+                }
+            }
+        )
+
+        // Status Bar
+        Card(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = when (termuxStatus) {
+                    TermuxExecutorService.Status.READY -> MaterialTheme.colorScheme.tertiaryContainer
+                    TermuxExecutorService.Status.INSTALLING -> MaterialTheme.colorScheme.secondaryContainer
+                    else -> MaterialTheme.colorScheme.errorContainer
+                }
+            )
+        ) {
+            Text(
+                text = "Termux: ${termuxStatus.name} | Model: $currentModel",
+                modifier = Modifier.padding(16.dp),
+                style = MaterialTheme.typography.bodySmall,
+                textAlign = TextAlign.Center
+            )
+        }
+
+        // Chat Messages
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .fillMaxWidth()
+                .padding(16.dp)
+                .verticalScroll(scrollState),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            messages.forEach { message ->
+                MessageBubble(message = message)
+            }
+            
+            if (isProcessing) {
+                TypingIndicator()
+            }
+        }
+
+        // Input Area
+        Card(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+        ) {
+            Column(modifier = Modifier.padding(12.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    TextField(
+                        value = inputText,
+                        onValueChange = { inputText = it },
+                        placeholder = { Text("اسأل مساعد ANDRAX...") },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f)
+                            .padding(end = 8.dp),
+                        singleLine = true,
+                        keyboardOptions = androidx.compose.ui.text.input.KeyboardOptions(
+                            imeAction = androidx.compose.ui.text.input.ImeAction.Send
+                        ),
+                        keyboardActions = androidx.compose.ui.text.input.KeyboardActions(
+                            onDone = { viewModel.sendMessage(inputText) }
+                        )
+                    )
+                    IconButton(
+                        onClick = { viewModel.sendMessage(inputText) },
+                        enabled = inputText.isNotBlank() && !isProcessing
+                    ) {
+                        Icon(Icons.Default.Send, contentDescription = "إرسال")
+                    }
+                    IconButton(
+                        onClick = { viewModel.startVoiceInput() },
+                        enabled = !isProcessing
+                    ) {
+                        Icon(Icons.Default.Mic, contentDescription = "إدخال صوتي")
+                    }
+                }
+                
+                // Quick Action Chips
+                androidx.compose.foundation.layout.Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    QuickActionChip("فحص الشبكة", Icons.Default.BugReport) { 
+                        viewModel.sendMessage("scan network") 
+                    }
+                    QuickActionChip("SQL Injection", Icons.Default.BugReport) { 
+                        viewModel.sendMessage("sqlmap tutorial") 
+                    }
+                    QuickActionChip("Metasploit", Icons.Default.Terminal) { 
+                        viewModel.sendMessage("msfconsole help") 
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun MessageBubble(message: ChatMessage) {
+    val isUser = message.role == ChatMessage.Role.USER
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = if (isUser) 
+                MaterialTheme.colorScheme.primaryContainer 
+            else 
+                MaterialTheme.colorScheme.surfaceContainerHighest
+        ),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp)
+    ) {
+        androidx.compose.foundation.layout.Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Text(
+                text = if (isUser) "أنت" else "AndraxAI",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            androidx.compose.foundation.layout.Spacer(modifier = Modifier.size(4.dp))
+            Text(
+                text = message.content,
+                style = MaterialTheme.typography.bodyMedium
+            )
+            if (message.commandOutput != null) {
+                androidx.compose.foundation.layout.Spacer(modifier = Modifier.size(8.dp))
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = Color.Black)
+                ) {
+                    Text(
+                        text = message.commandOutput!!,
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
+                        ),
+                        color = Color.Green,
+                        modifier = Modifier.padding(12.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun TypingIndicator() {
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)
+    ) {
+        androidx.compose.foundation.layout.Row(
+            modifier = Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            repeat(3) { i ->
+                androidx.compose.animation.core.InfiniteTransition.animateFloat(
+                    initialValue = 0f,
+                    targetValue = 1f,
+                    animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+                        animation = androidx.compose.animation.core.tween(600, i * 150),
+                        repeatMode = androidx.compose.animation.core.RepeatMode.Reverse
+                    )
+                ) { scale ->
+                    androidx.compose.foundation.layout.Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .graphicsLayer { scaleX = scale; scaleY = scale }
+                            .background(MaterialTheme.colorScheme.primary)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun QuickActionChip(label: String, icon: ImageVector, onClick: () -> Unit) {
+    androidx.compose.material3.OutlinedButton(
+        onClick = onClick,
+        modifier = Modifier.weight(1f)
+    ) {
+        androidx.compose.foundation.layout.Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Text(label, style = MaterialTheme.typography.labelSmall)
+        }
+    }
+}
