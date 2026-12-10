@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.versions)
+    id("org.jetbrains.kotlin.kapt") version "1.9.22"
 }
 
 android {

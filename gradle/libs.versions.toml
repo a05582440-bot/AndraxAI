@@ -62,6 +62,7 @@ timber = { group = "com.jakewharton.timber", name = "timber", version.ref = "tim
 
 # Termux (via JitPack)
 termux-api = { group = "com.github.termux", name = "termux-api", version = "0.118" }
+# Fallback - use local implementation if JitPack fails
 
 # Testing
 junit = { group = "junit", name = "junit", version.ref = "junit" }
