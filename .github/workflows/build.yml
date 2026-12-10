@@ -71,14 +71,6 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
-      - name: Debug - Check project structure
-        run: |
-          ls -la
-          ls -la app/
-          cat app/build.gradle.kts
-          echo "---"
-          ./gradlew --version
-
       - name: Build Debug APK
         run: ./gradlew assembleDebug --stacktrace --info
         env:
