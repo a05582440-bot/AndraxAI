@@ -68,13 +68,6 @@ jobs:
         with:
           gradle-version: ${{ env.GRADLE_VERSION }}
 
-      - name: Generate Gradle Wrapper
-        run: |
-          if [ ! -f ./gradlew ]; then
-            gradle wrapper --gradle-version ${{ env.GRADLE_VERSION }}
-          fi
-          chmod +x ./gradlew
-
       - name: Build Debug APK
         if: github.event.inputs.build_type == 'debug' || github.event_name == 'pull_request'
         run: ./gradlew assembleDebug --info
@@ -140,12 +133,6 @@ jobs:
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-${{ env.ANDROID_SDK_VERSION }}" "build-tools;34.0.0" "platform-tools"
       - uses: gradle/actions/setup-gradle@v3
-      - name: Generate Gradle Wrapper
-        run: |
-          if [ ! -f ./gradlew ]; then
-            gradle wrapper --gradle-version ${{ env.GRADLE_VERSION }}
-          fi
-          chmod +x ./gradlew
       - name: Run Lint
         run: ./gradlew lintDebug --info
       - name: Run Unit Tests
