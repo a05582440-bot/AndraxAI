@@ -1,5 +1,6 @@
 <resources>
     <style name="Theme.AndraxAI" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Material3 color attributes -->
         <item name="colorPrimary">@color/andrax_primary</item>
         <item name="colorPrimaryVariant">@color/andrax_primary_dark</item>
         <item name="colorOnPrimary">@color/andrax_on_primary</item>
@@ -12,7 +13,8 @@
         <item name="colorOnSurface">@color/andrax_on_surface</item>
         <item name="colorOnSurfaceVariant">@color/andrax_on_surface_variant</item>
         
-        <item name="colorBackground">@color/andrax_background</item>
+        <!-- Use Material3 background attributes -->
+        <item name="colorSurfaceContainer">@color/andrax_background</item>
         <item name="colorOnBackground">@color/andrax_on_background</item>
         
         <item name="colorError">@color/andrax_error</item>
