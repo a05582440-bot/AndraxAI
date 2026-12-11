@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Standard Android colors (required by Material components) -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    
     <!-- AndraxAI Brand Colors -->
     <color name="andrax_primary">#00D4AA</color>
     <color name="andrax_primary_dark">#00A888</color>
