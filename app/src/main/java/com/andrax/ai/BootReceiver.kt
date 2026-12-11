@@ -36,7 +36,7 @@ class BootReceiver : BroadcastReceiver() {
     private fun checkAutoStart(context: Context) {
         val dataStore = AndraxAIApplication.provideDataStore(context)
         Single.fromPublisher(dataStore.data)
-            .map { it[AndraxAIApplication.KEY_AUTO_START_AI] ?: false }
+            .map { preferences -> preferences[AndraxAIApplication.KEY_AUTO_START_AI] ?: false }
             .firstOrError()
             .subscribeOn(Schedulers.io())
             .subscribe({ autoStart ->

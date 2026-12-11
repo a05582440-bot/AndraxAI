@@ -8,20 +8,24 @@ import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.spacer
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -45,12 +49,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.andrax.ai.ai.AIInferenceService
@@ -64,7 +66,7 @@ import java.util.UUID
 @OptIn(ExperimentalMaterial3Api::class)
 class MainActivity : ComponentActivity() {
 
-    private val viewModel: MainViewModel by viewModel()
+    private val viewModel: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -228,7 +230,7 @@ fun MessageBubble(message: ChatMessage) {
         ),
         shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp)
     ) {
-        androidx.compose.foundation.layout.Column(
+        Column(
             modifier = Modifier.padding(16.dp)
         ) {
             Text(
@@ -236,13 +238,13 @@ fun MessageBubble(message: ChatMessage) {
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            androidx.compose.foundation.layout.Spacer(modifier = Modifier.size(4.dp))
+            Spacer(modifier = Modifier.size(4.dp))
             Text(
                 text = message.content,
                 style = MaterialTheme.typography.bodyMedium
             )
             if (message.commandOutput != null) {
-                androidx.compose.foundation.layout.Spacer(modifier = Modifier.size(8.dp))
+                Spacer(modifier = Modifier.size(8.dp))
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(containerColor = Color.Black)
@@ -267,26 +269,27 @@ fun TypingIndicator() {
         modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)
     ) {
-        androidx.compose.foundation.layout.Row(
+        Row(
             modifier = Modifier.padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             repeat(3) { i ->
-                androidx.compose.animation.core.InfiniteTransition.animateFloat(
+                val infiniteTransition = androidx.compose.animation.core.rememberInfiniteTransition(label = "")
+                val scale by infiniteTransition.animateFloat(
                     initialValue = 0f,
                     targetValue = 1f,
                     animationSpec = androidx.compose.animation.core.infiniteRepeatable(
                         animation = androidx.compose.animation.core.tween(600, i * 150),
                         repeatMode = androidx.compose.animation.core.RepeatMode.Reverse
-                    )
-                ) { scale ->
-                    androidx.compose.foundation.layout.Box(
-                        modifier = Modifier
-                            .size(8.dp)
-                            .graphicsLayer { scaleX = scale; scaleY = scale }
-                            .background(MaterialTheme.colorScheme.primary)
-                    )
-                }
+                    ),
+                    label = "scale$i"
+                )
+                Box(
+                    modifier = Modifier
+                        .size(8.dp)
+                        .graphicsLayer { scaleX = scale; scaleY = scale }
+                        .background(MaterialTheme.colorScheme.primary)
+                )
             }
         }
     }
@@ -294,11 +297,11 @@ fun TypingIndicator() {
 
 @Composable
 fun QuickActionChip(label: String, icon: ImageVector, onClick: () -> Unit) {
-    androidx.compose.material3.OutlinedButton(
+    OutlinedButton(
         onClick = onClick,
         modifier = Modifier.weight(1f)
     ) {
-        androidx.compose.foundation.layout.Row(
+        Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
