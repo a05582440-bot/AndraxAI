@@ -99,7 +99,6 @@ dependencies {
 
     // Coroutines & Flow
     implementation(libs.kotlinx.coroutines.android)
-    implementation(libs.kotlinx.coroutines.flow)
 
     // Room Database
     implementation(libs.androidx.room.runtime)
@@ -115,9 +114,6 @@ dependencies {
 
     // ONNX Runtime for local AI inference
     implementation(libs.onnxruntime.android)
-
-    // Termux integration
-    implementation(libs.termux.api)
 
     // HTTP client for Ollama/API
     implementation(libs.okhttp)
