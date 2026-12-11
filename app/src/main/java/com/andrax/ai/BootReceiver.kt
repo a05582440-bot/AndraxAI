@@ -4,17 +4,21 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import io.reactivex.rxjava3.core.Single
+import io.reactivex.rxjava3.schedulers.Schedulers
 import com.andrax.ai.ai.AIInferenceService
 import com.andrax.ai.termux.TermuxExecutorService
 
 class BootReceiver : BroadcastReceiver() {
 
-    private const val TAG = "BootReceiver"
+    companion object {
+        private const val TAG = "BootReceiver"
+    }
 
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             Intent.ACTION_BOOT_COMPLETED,
-            Intent.ACTION_QUICKBOOT_POWERON -> {
+            Intent.ACTION_LOCKED_BOOT_COMPLETED -> {
                 Log.i(TAG, "Boot completed, initializing services")
                 
                 // Initialize AI service
@@ -31,16 +35,18 @@ class BootReceiver : BroadcastReceiver() {
 
     private fun checkAutoStart(context: Context) {
         val dataStore = AndraxAIApplication.provideDataStore(context)
-        dataStore.data
+        Single.fromPublisher(dataStore.data)
             .map { it[AndraxAIApplication.KEY_AUTO_START_AI] ?: false }
-            .firstOrNull()
-            .subscribeOn(io.reactivex.rxjava3.schedulers.Schedulers.io())
-            .subscribe { autoStart ->
+            .firstOrError()
+            .subscribeOn(Schedulers.io())
+            .subscribe({ autoStart ->
                 if (autoStart) {
                     // Start AI inference service in foreground
                     val serviceIntent = Intent(context, AIInferenceService::class.java)
                     context.startForegroundService(serviceIntent)
                 }
-            }
+            }, { error ->
+                Log.e(TAG, "Error checking auto-start", error)
+            })
     }
 }

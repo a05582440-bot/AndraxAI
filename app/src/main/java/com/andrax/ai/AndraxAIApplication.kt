@@ -3,13 +3,18 @@ package com.andrax.ai
 import android.app.Application
 import android.content.Context
 import android.util.Log
-import androidx.datastore.preferences.core.mutations
-import androidx.datastore.preferences.core.preferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.rxjava3.RxPreferenceDataStoreBuilder
 import androidx.datastore.rxjava3.RxDataStore
+import androidx.datastore.preferences.Preferences
 import com.jakewharton.timber.Timber
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.schedulers.Schedulers
+import com.andrax.ai.ai.AIInferenceService
+import com.andrax.ai.termux.TermuxExecutorService
+import com.andrax.ai.ai.ModelManager
 
 class AndraxAIApplication : Application() {
 
