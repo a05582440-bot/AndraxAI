@@ -12,7 +12,7 @@
             <path
                 android:fillColor="@color/andrax_primary"
                 android:pathData="M60,10 L110,110 H10 Z"
-                android:strokeWidth="2"
+                android:strokeWidth="2dp"
                 android:strokeColor="@color/andrax_primary_light" />
             <path
                 android:fillColor="@color/andrax_primary_dark"
@@ -23,7 +23,7 @@
             <circle
                 android:centerX="60"
                 android:centerY="60"
-                android:radius="15"
+                android:radius="15dp"
                 android:fillColor="@color/andrax_primary" />
         </vector>
     </item>

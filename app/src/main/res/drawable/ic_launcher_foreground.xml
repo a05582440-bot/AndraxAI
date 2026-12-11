@@ -19,6 +19,6 @@
     <circle
         android:centerX="54"
         android:centerY="54"
-        android:radius="12"
+        android:radius="12dp"
         android:fillColor="@color/andrax_primary" />
 </vector>
