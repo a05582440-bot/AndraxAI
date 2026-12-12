@@ -49,6 +49,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardActions
+import androidx.compose.ui.text.input.KeyboardOptions
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -175,10 +177,10 @@ fun MainScreen(viewModel: MainViewModel) {
                             .weight(1f)
                             .padding(end = 8.dp),
                         singleLine = true,
-                        keyboardOptions = androidx.compose.ui.text.input.KeyboardOptions(
+                        keyboardOptions = KeyboardOptions(
                             imeAction = androidx.compose.ui.text.input.ImeAction.Send
                         ),
-                        keyboardActions = androidx.compose.ui.text.input.KeyboardActions(
+                        keyboardActions = KeyboardActions(
                             onDone = { viewModel.sendMessage(inputText) }
                         )
                     )

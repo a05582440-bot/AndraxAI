@@ -5,6 +5,7 @@ kotlinParcellize = "1.9.23"
 coreKtx = "1.13.1"
 appcompat = "1.7.0"
 material = "1.12.0"
+materialIconsExtended = "1.12.0"
 activityCompose = "1.9.0"
 lifecycle = "2.7.0"
 room = "2.6.1"
@@ -25,6 +26,7 @@ versionsPlugin = "0.51.0"
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 androidx-material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+androidx-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended", version.ref = "materialIconsExtended" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
 androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
 androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle" }
@@ -48,7 +50,6 @@ compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4
 
 # Coroutines
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
-# kotlinx-coroutines-flow is included in kotlinx-coroutines-android
 
 # ONNX Runtime
 onnxruntime-android = { group = "com.microsoft.onnxruntime", name = "onnxruntime-android", version.ref = "onnxruntime" }
@@ -59,9 +60,6 @@ gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
 
 # Logging
 timber = { group = "com.jakewharton.timber", name = "timber", version.ref = "timber" }
-
-# Termux (disabled for CI - JitPack unreliable; use intent-based integration instead)
-# termux-api = { group = "com.github.termux", name = "termux-api", version = "0.118" }
 
 # Testing
 junit = { group = "junit", name = "junit", version.ref = "junit" }
