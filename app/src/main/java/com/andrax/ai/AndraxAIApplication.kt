@@ -27,30 +27,7 @@ class AndraxAIApplication : Application() {
         val KEY_TERMUX_PATH = stringPreferencesKey("termux_path")
         val KEY_AUTO_START_AI = booleanPreferencesKey("auto_start_ai")
         val KEY_THEME = stringPreferencesKey("theme")
-    }
 
-    override fun onCreate() {
-        super.onCreate()
-        
-        if (BuildConfig.DEBUG) {
-            // Use Android Log instead of Timber for simplicity
-        }
-
-        // Initialize AI inference service
-        AIInferenceService.initialize(this)
-        
-        // Initialize Termux executor
-        TermuxExecutorService.initialize(this)
-        
-        // Pre-load models on first run
-        ModelManager.initialize(this)
-    }
-
-    private class CrashReportingTree : android.util.Log {
-        // Using Android Log directly
-    }
-    
-    companion object {
         fun logDebug(tag: String, msg: String) {
             if (BuildConfig.DEBUG) {
                 Log.d(tag, msg)
@@ -60,5 +37,18 @@ class AndraxAIApplication : Application() {
         fun logError(tag: String, msg: String, tr: Throwable? = null) {
             Log.e(tag, msg, tr)
         }
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        
+        // Initialize AI inference service
+        AIInferenceService.initialize(this)
+        
+        // Initialize Termux executor
+        TermuxExecutorService.initialize(this)
+        
+        // Pre-load models on first run
+        ModelManager.initialize(this)
     }
 }
