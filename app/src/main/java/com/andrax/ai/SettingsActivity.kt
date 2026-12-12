@@ -21,7 +21,6 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -73,14 +72,13 @@ class SettingsActivity : ComponentActivity() {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(viewModel: SettingsViewModel) {
     val selectedModel by viewModel.selectedModel.collectAsStateWithLifecycle()
     val ollamaUrl by viewModel.ollamaUrl.collectAsStateWithLifecycle()
     val autoStart by viewModel.autoStart.collectAsStateWithLifecycle()
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
-    
-    val downloadedModels = remember { mutableStateOf<List<ModelManager.ModelInfo>>(emptyList()) }
     
     Scaffold(
         topBar = {

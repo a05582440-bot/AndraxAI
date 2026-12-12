@@ -1,18 +1,12 @@
 package com.andrax.ai
 
 import android.app.Application
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.rxjava3.RxPreferenceDataStoreBuilder
-import androidx.datastore.rxjava3.RxDataStore
-import androidx.datastore.rxjava3.getData
+import android.content.SharedPreferences
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.andrax.ai.ai.AIInferenceService
 import com.andrax.ai.ai.ChatMessage
 import com.andrax.ai.termux.TermuxExecutorService
-import io.reactivex.rxjava3.core.Flowable
-import io.reactivex.rxjava3.schedulers.Schedulers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -20,7 +14,7 @@ import java.util.UUID
 
 class MainViewModel(application: Application) : ViewModel() {
 
-    private val dataStore: RxDataStore<Preferences> = RxPreferenceDataStoreBuilder(application, "andrax_ai_prefs").build()
+    private val prefs: SharedPreferences = application.getSharedPreferences("andrax_ai_prefs", 0)
     private val aiService = AIInferenceService.getInstance()
     private val termuxService = TermuxExecutorService.getInstance()
 
@@ -44,7 +38,7 @@ class MainViewModel(application: Application) : ViewModel() {
     private val _isProcessing = MutableStateFlow(false)
     val isProcessing = _isProcessing.asStateFlow()
 
-    private val _currentModel = MutableStateFlow("phi3:mini")
+    private val _currentModel = MutableStateFlow(prefs.getString("selected_model", "phi3:mini") ?: "phi3:mini")
     val currentModel = _currentModel.asStateFlow()
 
     private val _termuxStatus = MutableStateFlow(TermuxExecutorService.Status.CHECKING)
@@ -56,18 +50,9 @@ class MainViewModel(application: Application) : ViewModel() {
     }
 
     private fun loadSettings() {
-        viewModelScope.launch {
-            dataStore.data
-                .map { prefs ->
-                    prefs[AndraxAIApplication.KEY_SELECTED_MODEL] ?: "phi3:mini"
-                }
-                .firstOrNull()
-                .subscribeOn(Schedulers.io())
-                .subscribe { model ->
-                    _currentModel.value = model
-                    aiService.setModel(model)
-                }
-        }
+        val model = prefs.getString("selected_model", "phi3:mini") ?: "phi3:mini"
+        _currentModel.value = model
+        aiService.setModel(model)
     }
 
     private fun checkTermuxStatus() {
@@ -103,7 +88,6 @@ class MainViewModel(application: Application) : ViewModel() {
         _isProcessing.value = true
 
         viewModelScope.launch {
-            // Check if it's a command to execute
             if (trimmed.startsWith("!") || trimmed.startsWith("$")) {
                 executeTermuxCommand(trimmed.substring(1))
             } else {
@@ -142,7 +126,7 @@ class MainViewModel(application: Application) : ViewModel() {
                 val assistantMessage = ChatMessage(
                     id = UUID.randomUUID().toString(),
                     role = ChatMessage.Role.ASSISTANT,
-                    content = "تم تنفيذ الأمر: \`$command\`",
+                    content = "تم تنفيذ الأمر: $command",
                     commandOutput = output
                 )
                 _messages.value = _messages.value.toMutableList().apply { add(assistantMessage) }
@@ -177,7 +161,6 @@ class MainViewModel(application: Application) : ViewModel() {
         // TODO: Show model selection dialog
     }
 
-    // Need application reference for settings intent
     private val application: Application
         get() = (this as? androidx.lifecycle.HasDefaultViewModelProviderFactory)
             ?.defaultViewModelProviderFactory
