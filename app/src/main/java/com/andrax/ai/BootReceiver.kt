@@ -6,6 +6,7 @@ import android.content.Intent
 import android.util.Log
 import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.schedulers.Schedulers
+import kotlinx.coroutines.flow.asPublisher
 import com.andrax.ai.ai.AIInferenceService
 import com.andrax.ai.termux.TermuxExecutorService
 
@@ -35,7 +36,7 @@ class BootReceiver : BroadcastReceiver() {
 
     private fun checkAutoStart(context: Context) {
         val dataStore = AndraxAIApplication.provideDataStore(context)
-        Single.fromPublisher(dataStore.data)
+        Single.fromPublisher(dataStore.data.asPublisher())
             .map { preferences -> preferences[AndraxAIApplication.KEY_AUTO_START_AI] ?: false }
             .firstOrError()
             .subscribeOn(Schedulers.io())

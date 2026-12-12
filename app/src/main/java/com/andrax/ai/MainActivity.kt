@@ -1,5 +1,6 @@
 package com.andrax.ai
 
+import android.graphics.Color
 import android.os.Bundle
 import android.view.WindowInsets
 import android.view.WindowInsetsController
@@ -32,13 +33,9 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowUpRight
-import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -47,12 +44,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.andrax.ai.ai.AIInferenceService
@@ -79,13 +76,14 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun enableEdgeToEdge() {
-        window.setStatusBarColor(Color.Transparent.toArgb())
-        window.setNavigationBarColor(Color.Transparent.toArgb())
+        window.setStatusBarColor(Color.TRANSPARENT)
+        window.setNavigationBarColor(Color.TRANSPARENT)
         window.insetsController?.systemBarsBehavior = 
             WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen(viewModel: MainViewModel) {
     val messages by viewModel.messages.collectAsStateWithLifecycle()
@@ -196,7 +194,7 @@ fun MainScreen(viewModel: MainViewModel) {
                 }
                 
                 // Quick Action Chips
-                androidx.compose.foundation.layout.Row(
+                Row(
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -215,6 +213,7 @@ fun MainScreen(viewModel: MainViewModel) {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MessageBubble(message: ChatMessage) {
     val isUser = message.role == ChatMessage.Role.USER
@@ -247,14 +246,14 @@ fun MessageBubble(message: ChatMessage) {
                 Spacer(modifier = Modifier.size(8.dp))
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = Color.Black)
+                    colors = CardDefaults.cardColors(containerColor = androidx.compose.ui.graphics.Color.Black)
                 ) {
                     Text(
                         text = message.commandOutput!!,
                         style = MaterialTheme.typography.bodySmall.copy(
                             fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
                         ),
-                        color = Color.Green,
+                        color = androidx.compose.ui.graphics.Color.Green,
                         modifier = Modifier.padding(12.dp)
                     )
                 }
