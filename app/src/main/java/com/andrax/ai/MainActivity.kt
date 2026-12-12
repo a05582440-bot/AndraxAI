@@ -7,6 +7,11 @@ import android.view.WindowInsetsController
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,7 +24,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -27,7 +31,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
@@ -55,7 +58,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.andrax.ai.ai.AIInferenceService
 import com.andrax.ai.ai.ChatMessage
@@ -278,13 +280,13 @@ fun TypingIndicator() {
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             repeat(3) { i ->
-                val infiniteTransition = androidx.compose.animation.core.rememberInfiniteTransition(label = "")
+                val infiniteTransition = rememberInfiniteTransition(label = "")
                 val scale by infiniteTransition.animateFloat(
                     initialValue = 0f,
                     targetValue = 1f,
-                    animationSpec = androidx.compose.animation.core.infiniteRepeatable(
-                        animation = androidx.compose.animation.core.tween(600, i * 150),
-                        repeatMode = androidx.compose.animation.core.RepeatMode.Reverse
+                    animationSpec = infiniteRepeatable(
+                        animation = tween(600, i * 150),
+                        repeatMode = RepeatMode.Reverse
                     ),
                     label = "scale$i"
                 )

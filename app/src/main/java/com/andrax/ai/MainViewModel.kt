@@ -1,6 +1,7 @@
 package com.andrax.ai
 
 import android.app.Application
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.rxjava3.RxDataStore
 import androidx.datastore.rxjava3.getData
@@ -140,7 +141,7 @@ class MainViewModel(application: Application) : ViewModel() {
                 val assistantMessage = ChatMessage(
                     id = UUID.randomUUID().toString(),
                     role = ChatMessage.Role.ASSISTANT,
-                    content = "تم تنفيذ الأمر: `$command`",
+                    content = "تم تنفيذ الأمر: \`$command\`",
                     commandOutput = output
                 )
                 _messages.value = _messages.value.toMutableList().apply { add(assistantMessage) }
