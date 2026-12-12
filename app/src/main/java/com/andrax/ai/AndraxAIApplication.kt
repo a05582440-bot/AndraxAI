@@ -2,15 +2,8 @@ package com.andrax.ai
 
 import android.app.Application
 import android.content.Context
+import android.content.SharedPreferences
 import android.util.Log
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.rxjava3.RxPreferenceDataStoreBuilder
-import androidx.datastore.rxjava3.RxDataStore
-import io.reactivex.rxjava3.core.Completable
-import io.reactivex.rxjava3.schedulers.Schedulers
 import com.andrax.ai.ai.AIInferenceService
 import com.andrax.ai.termux.TermuxExecutorService
 import com.andrax.ai.ai.ModelManager
@@ -19,14 +12,14 @@ class AndraxAIApplication : Application() {
 
     companion object {
         @Suppress("UNUSED_PARAMETER")
-        fun provideDataStore(context: Context): RxDataStore<Preferences> =
-            RxPreferenceDataStoreBuilder(context, "andrax_ai_prefs").build()
+        fun provideSharedPreferences(context: Context): SharedPreferences =
+            context.getSharedPreferences("andrax_ai_prefs", 0)
 
-        val KEY_OLLAMA_URL = stringPreferencesKey("ollama_url")
-        val KEY_SELECTED_MODEL = stringPreferencesKey("selected_model")
-        val KEY_TERMUX_PATH = stringPreferencesKey("termux_path")
-        val KEY_AUTO_START_AI = booleanPreferencesKey("auto_start_ai")
-        val KEY_THEME = stringPreferencesKey("theme")
+        val KEY_OLLAMA_URL = "ollama_url"
+        val KEY_SELECTED_MODEL = "selected_model"
+        val KEY_TERMUX_PATH = "termux_path"
+        val KEY_AUTO_START_AI = "auto_start_ai"
+        val KEY_THEME = "theme"
 
         fun logDebug(tag: String, msg: String) {
             if (BuildConfig.DEBUG) {

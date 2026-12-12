@@ -96,8 +96,6 @@ dependencies {
     implementation(libs.compose.ui.graphics)
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.compose.material3)
-    implementation(libs.compose.runtime.livedata)
-    implementation(libs.compose.runtime.rxjava3)
 
     // Coroutines & Flow
     implementation(libs.kotlinx.coroutines.android)
@@ -106,10 +104,6 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     kapt(libs.androidx.room.compiler)
-
-    // DataStore
-    implementation(libs.androidx.datastore.preferences)
-    implementation(libs.androidx.datastore.preferences.rxjava3)
 
     // Navigation
     implementation(libs.androidx.navigation.compose)
@@ -120,9 +114,6 @@ dependencies {
     // HTTP client for Ollama/API
     implementation(libs.okhttp)
     implementation(libs.gson)
-
-    // Logging
-    implementation(libs.timber)
 
     // Testing
     testImplementation(libs.junit)
