@@ -33,9 +33,12 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -105,10 +108,10 @@ fun MainScreen(viewModel: MainViewModel) {
             ),
             actions = {
                 IconButton(onClick = { viewModel.showSettings() }) {
-                    Icon(Icons.Default.Settings, contentDescription = "Settings")
+                    Icon(Icons.Filled.Settings, contentDescription = "Settings")
                 }
                 IconButton(onClick = { viewModel.showTermuxTerminal() }) {
-                    Icon(Icons.Default.Terminal, contentDescription = "Termux")
+                    Icon(Icons.Filled.Terminal, contentDescription = "Termux")
                 }
                 IconButton(onClick = { viewModel.showModelSelector() }) {
                     Text(currentModel, style = MaterialTheme.typography.labelMedium)
@@ -183,13 +186,13 @@ fun MainScreen(viewModel: MainViewModel) {
                         onClick = { viewModel.sendMessage(inputText) },
                         enabled = inputText.isNotBlank() && !isProcessing
                     ) {
-                        Icon(Icons.Default.Send, contentDescription = "إرسال")
+                        Icon(Icons.Filled.Send, contentDescription = "إرسال")
                     }
                     IconButton(
                         onClick = { viewModel.startVoiceInput() },
                         enabled = !isProcessing
                     ) {
-                        Icon(Icons.Default.Mic, contentDescription = "إدخال صوتي")
+                        Icon(Icons.Filled.Mic, contentDescription = "إدخال صوتي")
                     }
                 }
                 
@@ -198,13 +201,13 @@ fun MainScreen(viewModel: MainViewModel) {
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    QuickActionChip("فحص الشبكة", Icons.Default.BugReport) { 
+                    QuickActionChip("فحص الشبكة", Icons.Filled.BugReport) { 
                         viewModel.sendMessage("scan network") 
                     }
-                    QuickActionChip("SQL Injection", Icons.Default.BugReport) { 
+                    QuickActionChip("SQL Injection", Icons.Filled.BugReport) { 
                         viewModel.sendMessage("sqlmap tutorial") 
                     }
-                    QuickActionChip("Metasploit", Icons.Default.Terminal) { 
+                    QuickActionChip("Metasploit", Icons.Filled.Terminal) { 
                         viewModel.sendMessage("msfconsole help") 
                     }
                 }

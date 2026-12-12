@@ -4,9 +4,10 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
-import io.reactivex.rxjava3.core.Single
-import io.reactivex.rxjava3.schedulers.Schedulers
-import kotlinx.coroutines.flow.asPublisher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import com.andrax.ai.ai.AIInferenceService
 import com.andrax.ai.termux.TermuxExecutorService
 
@@ -36,18 +37,19 @@ class BootReceiver : BroadcastReceiver() {
 
     private fun checkAutoStart(context: Context) {
         val dataStore = AndraxAIApplication.provideDataStore(context)
-        Single.fromPublisher(dataStore.data.asPublisher())
-            .map { preferences -> preferences[AndraxAIApplication.KEY_AUTO_START_AI] ?: false }
-            .firstOrError()
-            .subscribeOn(Schedulers.io())
-            .subscribe({ autoStart ->
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val autoStart = dataStore.data
+                    .map { preferences -> preferences[AndraxAIApplication.KEY_AUTO_START_AI] ?: false }
+                    .first()
                 if (autoStart) {
                     // Start AI inference service in foreground
                     val serviceIntent = Intent(context, AIInferenceService::class.java)
                     context.startForegroundService(serviceIntent)
                 }
-            }, { error ->
+            } catch (error: Exception) {
                 Log.e(TAG, "Error checking auto-start", error)
-            })
+            }
+        }
     }
 }
