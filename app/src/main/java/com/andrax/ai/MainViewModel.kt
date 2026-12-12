@@ -3,6 +3,7 @@ package com.andrax.ai
 import android.app.Application
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.rxjava3.RxPreferenceDataStoreBuilder
 import androidx.datastore.rxjava3.RxDataStore
 import androidx.datastore.rxjava3.getData
 import androidx.lifecycle.ViewModel
@@ -19,7 +20,7 @@ import java.util.UUID
 
 class MainViewModel(application: Application) : ViewModel() {
 
-    private val dataStore: RxDataStore<Preferences> = AndraxAIApplication.provideDataStore(application)
+    private val dataStore: RxDataStore<Preferences> = RxPreferenceDataStoreBuilder(application, "andrax_ai_prefs").build()
     private val aiService = AIInferenceService.getInstance()
     private val termuxService = TermuxExecutorService.getInstance()
 
@@ -175,4 +176,11 @@ class MainViewModel(application: Application) : ViewModel() {
     fun showModelSelector() {
         // TODO: Show model selection dialog
     }
+
+    // Need application reference for settings intent
+    private val application: Application
+        get() = (this as? androidx.lifecycle.HasDefaultViewModelProviderFactory)
+            ?.defaultViewModelProviderFactory
+            ?.let { it.create(MainViewModel::class.java) as MainViewModel }
+            ?.application ?: throw IllegalStateException("Application not available")
 }

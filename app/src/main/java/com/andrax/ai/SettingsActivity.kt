@@ -1,14 +1,16 @@
 package com.andrax.ai
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.spacer
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -22,6 +24,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material.icons.Icons
@@ -41,9 +44,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.andrax.ai.ai.ModelManager
 import com.andrax.ai.ui.theme.AndraxAI
 import kotlinx.coroutines.launch
@@ -64,8 +68,8 @@ class SettingsActivity : ComponentActivity() {
     }
 
     private fun enableEdgeToEdge() {
-        window.setStatusBarColor(Color.Transparent.toArgb())
-        window.setNavigationBarColor(Color.Transparent.toArgb())
+        window.setStatusBarColor(Color.TRANSPARENT)
+        window.setNavigationBarColor(Color.TRANSPARENT)
     }
 }
 
@@ -101,7 +105,7 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // AI Model Section
-            SettingsSection(title = "نموذج الذكاء الاصطناعي", icon = Icons.Default.Cpu) {
+            SettingsSection(title = "نموذج الذكاء الاصطناعي", icon = Icons.Filled.Cpu) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     ModelManager.AVAILABLE_MODELS.forEach { model ->
                         val isDownloaded = ModelManager.isModelDownloaded(LocalContext.current, model.id)
@@ -137,9 +141,9 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
             }
             
             // Ollama URL
-            SettingsSection(title = "خادم Ollama", icon = Icons.Default.Info) {
+            SettingsSection(title = "خادم Ollama", icon = Icons.Filled.Info) {
                 Card(modifier = Modifier.fillMaxWidth()) {
-                    androidx.compose.material3.TextField(
+                    TextField(
                         value = ollamaUrl,
                         onValueChange = { viewModel.setOllamaUrl(it) },
                         label = { Text("عنوان URL") },
@@ -151,7 +155,7 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
             }
             
             // General Settings
-            SettingsSection(title = "عام", icon = Icons.Default.Palette) {
+            SettingsSection(title = "عام", icon = Icons.Filled.Palette) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     SettingsRow(
                         title = "التشغيل التلقائي",
@@ -175,7 +179,7 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
             }
             
             // About
-            SettingsSection(title = "حول", icon = Icons.Default.Info) {
+            SettingsSection(title = "حول", icon = Icons.Filled.Info) {
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text("AndraxAI v1.0.0", style = MaterialTheme.typography.titleMedium)

@@ -10,6 +10,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import com.andrax.ai.ai.AIInferenceService
 import com.andrax.ai.termux.TermuxExecutorService
+import androidx.datastore.preferences.rxjava3.RxPreferenceDataStoreBuilder
+import androidx.datastore.rxjava3.RxDataStore
 
 class BootReceiver : BroadcastReceiver() {
 
@@ -36,11 +38,14 @@ class BootReceiver : BroadcastReceiver() {
     }
 
     private fun checkAutoStart(context: Context) {
-        val dataStore = AndraxAIApplication.provideDataStore(context)
+        val dataStore: RxDataStore<*> = RxPreferenceDataStoreBuilder(context, "andrax_ai_prefs").build()
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val autoStart = dataStore.data
-                    .map { preferences -> preferences[AndraxAIApplication.KEY_AUTO_START_AI] ?: false }
+                    .map { (preferences: Any) -> 
+                        (preferences as? androidx.datastore.preferences.core.Preferences)?.getBoolean(
+                            AndraxAIApplication.KEY_AUTO_START_AI, false) ?: false 
+                    }
                     .first()
                 if (autoStart) {
                     // Start AI inference service in foreground
